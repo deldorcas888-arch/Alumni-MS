@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d34">
+  <meta name="description" content="A static alumni network demo for UNREConnect.">
+  <title>UNREConnect | Alumni Network</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="UNREConnect dashboard">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span class="brand-copy"><strong>UNREConnect</strong><small>Alumni network</small></span>
+      </a>
+
+      <p class="nav-label">YOUR COMMUNITY</p>
+      <nav class="primary-nav">
+        <button class="nav-item is-active" type="button" data-page="dashboard"><span aria-hidden="true">⌂</span>Dashboard</button>
+        <button class="nav-item" type="button" data-page="events"><span aria-hidden="true">▦</span>Events</button>
+        <button class="nav-item" type="button" data-page="jobs"><span aria-hidden="true">▣</span>Career opportunities</button>
+        <button class="nav-item" type="button" data-page="forum"><span aria-hidden="true">◌</span>Community forum</button>
+        <button class="nav-item" type="button" data-page="directory"><span aria-hidden="true">♧</span>Alumni directory</button>
+        <button class="nav-item" type="button" data-page="gallery"><span aria-hidden="true">▧</span>Gallery</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <strong>Keep in touch</strong>
+          <span>Small connections can lead to big opportunities.</span>
+        </div>
+        <button class="nav-item" type="button" data-page="profile"><span aria-hidden="true">◉</span>My profile</button>
+        <button class="nav-item" type="button" data-page="about"><span aria-hidden="true">ⓘ</span>About this demo</button>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="breadcrumb"><span>UNREConnect</span><span aria-hidden="true">/</span><strong id="current-section">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="demo-badge"><span aria-hidden="true">●</span> Demo mode</span>
+          <button class="user-chip" type="button" data-page="profile" aria-label="Open demo profile">
+            <span class="avatar">JM</span>
+            <span class="user-name">Jordan Mako</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-content" tabindex="-1">
+        <div class="notice" id="storage-notice" role="status" hidden></div>
+        <div id="page-view"></div>
+      </main>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> UNREConnect · University of Natural Resources and Environment</span>
+        <span>Static demo · Sample data only</span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -43,11 +43,11 @@ if (!in_array($page, $valid_pages) || !file_exists($page_file)) {
 $page_title = ucfirst(str_replace('_', ' ', $page)) . ' - UNREConnect';
 ?>
 <!DOCTYPE html>
-<html lang="en" class="h-100">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $page_title ?></title>
+    <title><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></title>
     
     <!-- Favicon -->
     <link rel="shortcut icon" href="../assets/img/favicon.ico" type="image/x-icon">
@@ -61,29 +61,12 @@ $page_title = ucfirst(str_replace('_', ' ', $page)) . ' - UNREConnect';
     <!-- Custom CSS -->
     <link rel="stylesheet" href="../assets/css/style.css">
     
-    <style>
-        html, body {
-            height: 100%;
-        }
-        body {
-            display: flex;
-            flex-direction: column;
-        }
-        #wrapper {
-            flex: 1 0 auto;
-            min-height: calc(100vh - 60px); /* Adjust this value based on your footer height */
-        }
-        .footer {
-            flex-shrink: 0;
-        }
-    </style>
-    
     <!-- Page-specific CSS -->
     <?php if (file_exists("../assets/css/{$page}.css")): ?>
         <link rel="stylesheet" href="../assets/css/<?= $page ?>.css">
     <?php endif; ?>
 </head>
-<body class="d-flex flex-column h-100">
+<body>
     <!-- Page Wrapper -->
     <div class="d-flex" id="wrapper">
         <!-- Sidebar -->
@@ -95,7 +78,7 @@ $page_title = ucfirst(str_replace('_', ' ', $page)) . ' - UNREConnect';
             <?php include 'topbar.php'; ?>
             
             <!-- Main Content -->
-            <div class="container-fluid px-4 py-3">
+            <main class="portal-main">
                 <!-- Page Content -->
                 <?php 
                 // Define constant to signal inclusion by template
@@ -104,13 +87,11 @@ $page_title = ucfirst(str_replace('_', ' ', $page)) . ' - UNREConnect';
                 // Include the requested page
                 include $page_file; 
                 ?>
-            </div>
+            </main>
             
             <!-- Footer -->
-            <footer class="footer bg-light text-center text-lg-start mt-auto">
-                <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05); color: black; width: 100%;">
-                    &copy; <?= date('Y') ?> UNREConnect - University of Natural Resources and Environment Alumni Portal
-                </div>
+            <footer class="portal-footer">
+                &copy; <?= date('Y') ?> UNREConnect <span class="mx-1">·</span> University of Natural Resources and Environment Alumni Portal
             </footer>
         </div>
     </div>

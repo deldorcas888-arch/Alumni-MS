@@ -13,23 +13,43 @@ document.addEventListener('DOMContentLoaded', function() {
         return new bootstrap.Popover(popoverTriggerEl);
     });
 
-    // Toggle sidebar on mobile
+    // Toggle the mobile navigation drawer
     const sidebarToggle = document.getElementById('sidebarToggle');
-    if (sidebarToggle) {
-        sidebarToggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            document.body.classList.toggle('sb-sidenav-toggled');
+    const sidebar = document.getElementById('sidebar-wrapper');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+    function setSidebarOpen(isOpen) {
+        if (!sidebar || !sidebarToggle) {
+            return;
+        }
+
+        sidebar.classList.toggle('show', isOpen);
+        document.body.classList.toggle('sidebar-open', isOpen);
+        sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+        sidebarToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    }
+
+    if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', function() {
+            setSidebarOpen(!sidebar.classList.contains('show'));
         });
     }
 
-    // Add active class to current nav item
-    const currentPage = window.location.pathname.split('/').pop() || 'home';
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        const linkPage = link.getAttribute('href').split('page=')[1];
-        if (currentPage.includes(linkPage) || 
-            (currentPage === 'index.php' && linkPage === 'home')) {
-            link.classList.add('active');
+    if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener('click', function() {
+            setSidebarOpen(false);
+        });
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            setSidebarOpen(false);
+        }
+    });
+
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 991) {
+            setSidebarOpen(false);
         }
     });
 

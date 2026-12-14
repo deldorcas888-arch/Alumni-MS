@@ -1,0 +1,29 @@
+{
+    "provider": "none",
+    "smtp": {
+        "host": "",
+        "port": 587,
+        "encryption": "tls",
+        "username": "",
+        "password": "",
+        "from_email": "",
+        "from_name": "UNREConnect"
+    },
+    "sendgrid": {
+        "api_key": "",
+        "from_email": "",
+        "from_name": "UNREConnect"
+    },
+    "gmail": {
+        "username": "",
+        "app_password": "",
+        "from_email": "",
+        "from_name": "UNREConnect"
+    },
+    "mailgun": {
+        "domain": "",
+        "api_key": "",
+        "from_email": "",
+        "from_name": "UNREConnect"
+    }
+}

@@ -1,0 +1,4 @@
+{
+  "summary": "Fixed admin login redirect issue by changing the admin login form from AJAX submission to direct form submission. The problem was that AJAX calls cannot handle HTTP redirects properly, so the admin login was not redirecting to the admin home page. Changed the admin login modal to use a direct form submission with action='admin_login.php' and method='POST', and removed the AJAX handler for admin login. Also created admin/index.php for proper routing and updated the redirect path in admin_login.php. The admin login now properly redirects to the admin home page instead of showing as a modal.",
+  "current_status": "Admin login redirect issue has been resolved. The admin login form now uses direct form submission which allows proper HTTP redirects to the admin home page. The system now works correctly: admin login → redirect to admin/home.php → standalone admin dashboard."
+} 
